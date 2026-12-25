@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday Nono ✨ 29 March</title>
+  <meta name="description" content="The Best Thing That Ever Happened To Me In The Whole World — A private birthday surprise for Nono on March 29." />
+  <meta name="theme-color" content="#09070d" />
+
+  <!-- Social Preview Card (WhatsApp / Messenger / Telegram) -->
+  <meta property="og:title" content="Happy Birthday Nono ✨ 29 March" />
+  <meta property="og:description" content="The Best Thing That Ever Happened To Me In The Whole World 💛" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="493d1933-3acf-45b8-97cd-43e0a8acb815.jpeg" />
+
+  <!-- Luxury Arabic & English Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Background Starlight & Floating Embers Canvas -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <!-- Celebration Fireworks & Confetti Canvas -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       CHAPTER 0: VELVET STARLIGHT VAULT (PASSWORD LOCK SCREEN)
+       ========================================================= -->
+  <section id="lock-screen" class="lock-screen" aria-label="بوابة المفاجأة السرية">
+    <div class="lock-ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="lock-ambient-orb orb-2" aria-hidden="true"></div>
+
+    <div class="lock-card" id="lock-card">
+      <div class="lock-emblem" aria-hidden="true">
+        <div class="lock-ring"></div>
+        <div class="lock-seal">N</div>
+      </div>
+
+      <p class="lock-en-eyebrow">PRIVATE BIRTHDAY SURPRISE • 29 MARCH</p>
+      <h1 class="lock-title">مفاجأة خاصة لـ <span>نونو</span></h1>
+      <p class="lock-subtitle">أدخلي الرقم السري عشان تفتحي هديتك ✨</p>
+
+      <!-- 4 Glowing PIN Diamonds -->
+      <div class="pin-dots" id="pin-dots" role="status" aria-live="polite">
+        <span class="pin-dot" data-idx="0"></span>
+        <span class="pin-dot" data-idx="1"></span>
+        <span class="pin-dot" data-idx="2"></span>
+        <span class="pin-dot" data-idx="3"></span>
+      </div>
+
+      <p class="lock-feedback" id="lock-feedback" aria-live="assertive"></p>
+
+      <!-- Custom Luxury Keypad -->
+      <div class="keypad" id="keypad" role="group" aria-label="لوحة الأرقام السرية">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-action" id="hint-toggle-btn" title="تلميح">؟</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-action" id="backspace-btn" aria-label="مسح">⌫</button>
+      </div>
+
+      <div class="lock-hint-box" id="lock-hint-box" hidden>
+        <span>💡 تلميح صغير:</span> اليوم اللي نورتي فيه الدنيا (اليوم + الشهر — <strong>4 أرقام</strong>)
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN BIRTHDAY EXPERIENCE (REVEALED AFTER UNLOCK)
+       ========================================================= -->
+  <div id="main-experience" class="main-experience" hidden>
+
+    <!-- Floating Minimal Luxury Top Bar -->
+    <header class="floating-nav" id="floating-nav">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-seal">N</span>
+        <span class="brand-text">NONO <small>29.03</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="أقسام الموقع">
+        <a href="#reasons">ليه إنتِ؟</a>
+        <a href="#constellation">ليلة النجوم</a>
+        <a href="#gallery">الألبوم (45)</a>
+        <a href="#letter">الجواب</a>
+        <a href="#cake">التورتة</a>
+        <a href="#jar">الأماني</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill" id="music-toggle" title="موسيقى عيد الميلاد" aria-label="تشغيل أو إيقاف الموسيقى">
+          <span class="music-disc" aria-hidden="true">♪</span>
+          <span class="pill-label">الموسيقى</span>
+        </button>
+        <button type="button" class="icon-pill" id="fireworks-btn" title="ألعاب نارية" aria-label="إطلاق ألعاب نارية">
+          <span aria-hidden="true">✨</span>
+        </button>
+        <button type="button" class="icon-pill" id="relock-btn" title="قفل المفاجأة" aria-label="قفل الموقع بالباسورد">
+          <span aria-hidden="true">🔒</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         CHAPTER 1: CINEMATIC HERO
+         ======================================================= -->
+    <section id="hero" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="date-pill reveal">
+            <span class="pulse-dot"></span>
+            <span>29 MARCH • يوم ميلاد أغلى إنسانة</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            كل سنة وإنتِ طيبة
+            <span class="gold-gradient">يا نونو</span>
+          </h1>
+
+          <p class="hero-en-dedication reveal" dir="ltr">
+            “The Best Thing That Ever Happened To Me In The Whole World”
+          </p>
+
+          <p class="hero-lead reveal">
+            النهارده مش يوم عادي في السنة... يوم <strong>29 مارس</strong> هو اليوم اللي الدنيا ابتسمت فيه واتولدت فيه أحلى روح وأحن قلب. عملتلك المكان الصغير ده عشان يفضل شاهد على إنك فعلاً أجمل حاجة حصلتلي في حياتي كلها.
+          </p>
+
+          <!-- Dynamic Countdown / Today's Celebration Banner -->
+          <div class="countdown-wrapper reveal" id="countdown-wrapper">
+            <p class="countdown-label" id="countdown-label">العد التنازلي لـ 29 مارس القادم ✨</p>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="cd-box">
+                <span class="cd-num" id="cd-days">00</span>
+                <span class="cd-unit">يوم</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-hours">00</span>
+                <span class="cd-unit">ساعة</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-mins">00</span>
+                <span class="cd-unit">دقيقة</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-secs">00</span>
+                <span class="cd-unit">ثانية</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cta-row reveal">
+            <a href="#letter" class="btn-gold">افتحي جوابك الخاص 💌</a>
+            <a href="#cake" class="btn-outline">اطفي شمع التورتة 🎂</a>
+          </div>
+        </div>
+
+        <!-- Editorial 3-Portrait Floating Collage -->
+        <div class="hero-visual reveal" id="hero-visual">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <figure class="hero-photo main-portrait" data-open-photo="493d1933-3acf-45b8-97cd-43e0a8acb815.jpeg">
+            <img src="493d1933-3acf-45b8-97cd-43e0a8acb815.jpeg" alt="نونو بضحكة دافية في ضوء الشمس" />
+            <figcaption>NONO • 29.03</figcaption>
+          </figure>
+          <figure class="hero-photo side-portrait side-top" data-open-photo="e7866cbf-d88c-483b-b547-bb2194c9ffd5.jpeg">
+            <img src="e7866cbf-d88c-483b-b547-bb2194c9ffd5.jpeg" alt="نونو تحت أنوار الليل" />
+          </figure>
+          <figure class="hero-photo side-portrait side-bottom" data-open-photo="33f15b4c-8372-4186-9cd4-25bbc2b843a6.jpeg">
+            <img src="33f15b4c-8372-4186-9cd4-25bbc2b843a6.jpeg" alt="نونو وقت غروب البحر" />
+          </figure>
+          <div class="floating-badge" aria-hidden="true">
+            <span>45</span>
+            <small>لحظة جميلة</small>
+          </div>
+        </div>
+      </div>
+
+      <a href="#reasons" class="scroll-cue" aria-label="انزل للأسفل">
+        <span>ابدئي الرحلة</span>
+        <i class="scroll-arrow">↓</i>
+      </a>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER 2: 6 INTERACTIVE FLIP CARDS (WHY NONO IS EVERYTHING)
+         ======================================================= -->
+    <section id="reasons" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-en">CHAPTER I • ONE OF A KIND</span>
+          <h2 class="section-title">ليه إنتِ غير أي حد في الدنيا؟</h2>
+          <p class="section-desc">اضغطي على كل كارت عشان تقرئي اللي جوا قلبي ليكي ✨</p>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER 3: INTERACTIVE STARLIGHT CONSTELLATION
+         ======================================================= -->
+    <section id="constellation" class="section constellation-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-en">CHAPTER II • WRITTEN IN THE STARS</span>
+          <h2 class="section-title">سماء نونو — نوري الـ 9 نجوم ✨</h2>
+          <p class="section-desc">
+            كل نجمة بتلمع في السماء دي شايلة صورة وكلمة مخصوص ليكي... اضغطي على النجوم واحدة ورا التانية عشان تكمّلي شكل القلب السماوي وتفتحي المفاجأة المخفية!
+          </p>
+        </div>
+
+        <div class="constellation-stage reveal">
+          <div class="constellation-progress">
+            <span>النجوم المنورة:</span>
+            <strong id="stars-count">0 / 9</strong>
+          </div>
+
+          <div class="constellation-canvas-wrap" id="constellation-wrap">
+            <canvas id="constellation-canvas" aria-label="خريطة نجوم تفاعلية لنونو"></canvas>
+            <div class="constellation-buttons" id="constellation-buttons"></div>
+          </div>
+
+          <!-- Memory Card revealed when clicking a star -->
+          <div class="star-memory-panel" id="star-memory-panel">
+            <div class="star-memory-empty" id="star-memory-empty">
+              <div class="empty-star-icon">✦</div>
+              <p>اختاري أي نجمة بتلمع فوق عشان تشوفي الذكرى المخفية جواها...</p>
+            </div>
+            <div class="star-memory-content" id="star-memory-content" hidden>
+              <img id="star-mem-img" src="" alt="" />
+              <div class="star-mem-text">
+                <span class="star-mem-tag" id="star-mem-tag"></span>
+                <h3 id="star-mem-title"></h3>
+                <p id="star-mem-note"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secret Reward Banner when all 9 stars are lit -->
+          <div class="constellation-complete" id="constellation-complete" hidden>
+            <div class="complete-inner">
+              <span>🌟 اكتملت نجوم نونو 🌟</span>
+              <h3>حتى لو السما فيها مليون نجمة... هتفضلي إنتِ القمر الوحيد في حياتي!</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER 4: ALL 45 GOLDEN MOMENTS EDITORIAL GALLERY
+         ======================================================= -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-en">CHAPTER III • THE COMPLETE ARCHIVE</span>
+          <h2 class="section-title">ألبوم نونو — 45 لحظة من الجمال</h2>
+          <p class="section-desc">كل صورة هنا ليها حكاية وابتسامة... اضغطي على أي صورة لتكبيرها أو شغّلي العرض السينمائي 🎬</p>
+        </div>
+
+        <div class="gallery-controls reveal">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="فصول الألبوم">
+            <button type="button" class="filter-pill active" data-filter="all">الكل <span>45</span></button>
+            <button type="button" class="filter-pill" data-filter="golden">شمس وضحكة ☀️ <span>20</span></button>
+            <button type="button" class="filter-pill" data-filter="evening">سهرة وأناقة ✨ <span>9</span></button>
+            <button type="button" class="filter-pill" data-filter="sunset">غروب البحر 🌊 <span>14</span></button>
+            <button type="button" class="filter-pill" data-filter="closeup">أقرب لقلبي 🤍 <span>2</span></button>
+            <button type="button" class="filter-pill" data-filter="favorites" id="fav-filter-btn">المفضلة ❤️ <span id="fav-count">0</span></button>
+          </div>
+
+          <button type="button" class="btn-cinema" id="start-slideshow-btn">
+            <span>▶</span> عرض سينمائي لكل الصور
+          </button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER 5: WAX-SEALED LOVE LETTER ENVELOPE
+         ======================================================= -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-en">CHAPTER IV • FROM THE HEART</span>
+          <h2 class="section-title">جواب مخصوص عشانك يا نونو</h2>
+          <p class="section-desc">اضغطي على الختم الذهبي عشان تفتحي الجواب 💌</p>
+        </div>
+
+        <div class="envelope-stage reveal" id="envelope-stage">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="افتحي الجواب">
+              <div class="env-back"></div>
+              <div class="env-flap"></div>
+              <div class="env-front-left"></div>
+              <div class="env-front-right"></div>
+              <div class="env-front-bottom"></div>
+              <div class="wax-seal" id="wax-seal">
+                <span>N</span>
+              </div>
+              <div class="env-prompt">اضغطي لفتح الجواب ✨</div>
+            </div>
+          </div>
+
+          <!-- Unfolded Handcrafted Letter Paper -->
+          <article class="letter-paper" id="letter-paper" hidden>
+            <div class="letter-top-ornament">✦ 29 MARCH • TO MY DEAREST NONO ✦</div>
+
+            <div class="letter-layout">
+              <div class="letter-body">
+                <h3 class="letter-greeting">إلى نونو... أحلى حاجة حصلتلي في الدنيا كلها،</h3>
+
+                <p>
+                  كل سنة وإنتِ طيبة وبخير وسعادة وراحة بال. يمكن الكلام مهما كتر ميعرفش يوصف إنتِ فارقة في حياتي قد إيه، بس كنت عايز أقولك النهارده — في يوم عيد ميلادك <strong>29 مارس</strong> — إن وجودك في حياتي هو أجمل نعمة ربنا كرمني بيها.
+                </p>
+
+                <p>
+                  إنتِ الإنسانة اللي ضحكتها لوحدها كفيلة تصلّح أي يوم صعب، واللي قلبها الطيب وروحها الحلوة بيخلوا الدنيا مكان أدفى وأجمل بكتير. بحب فيكي كل تفاصيلك: رقتك، شياكتك، تلقائيتك، وخفة دمك اللي مبتتكررش.
+                </p>
+
+                <p>
+                  في سنتك الجديدة، بدعيلك من كل قلبي إن ربنا يحققلك كل أحلامك اللي بتتمنيها واللي لسه محلمتيش بيها، ويبعد عنك أي زعل أو تعب، ويفضل وشك منور بالضحكة الحلوة دي طول العمر.
+                </p>
+
+                <p class="letter-highlight">
+                  مهما الدنيا لفت ومهما الأيام عدت، هتفضلي دايمًا في قلبي:
+                  <span dir="ltr">“The Best Thing That Ever Happened To Me In The Whole World.”</span>
+                </p>
+
+                <div class="letter-signoff">
+                  <span>كل سنة وإنتِ منورة حياتي يا نونو 🤍</span>
+                  <small>— مع كل الحب في يوم 29 مارس ✨</small>
+                </div>
+              </div>
+
+              <div class="letter-polaroid">
+                <img src="55585c34-fa38-4797-b469-8edcffc494ca.jpeg" alt="نونو" />
+                <span>Happy Birthday Nono 💛</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-outline btn-sm" id="close-letter-btn">إعادة إغلاق الجواب ✉️</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER 6: INTERACTIVE BIRTHDAY CAKE & SHOOTING STAR WISH
+         ======================================================= -->
+    <section id="cake" class="section cake-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-en">CHAPTER V • MAKE A BIRTHDAY WISH</span>
+          <h2 class="section-title">تورتة عيد ميلاد نونو 🎂</h2>
+          <p class="section-desc">اتمني أمنية من قلبك... واضغطي على كل شمعة (أو انفخي في المايك!) عشان تطفي الشمع ونحتفل ✨</p>
+        </div>
+
+        <div class="cake-stage reveal">
+          <div class="cake-visual" id="cake-visual">
+            <!-- 5 Interactive Candles -->
+            <div class="candles-row" id="candles-row">
+              <button type="button" class="candle lit" data-candle="0" aria-label="شمعة 1">
+                <span class="flame"><i></i></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax-body"></span>
+              </button>
+              <button type="button" class="candle lit" data-candle="1" aria-label="شمعة 2">
+                <span class="flame"><i></i></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax-body"></span>
+              </button>
+              <button type="button" class="candle lit" data-candle="2" aria-label="شمعة 3">
+                <span class="flame"><i></i></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax-body"></span>
+              </button>
+              <button type="button" class="candle lit" data-candle="3" aria-label="شمعة 4">
+                <span class="flame"><i></i></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax-body"></span>
+              </button>
+              <button type="button" class="candle lit" data-candle="4" aria-label="شمعة 5">
+                <span class="flame"><i></i></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax-body"></span>
+              </button>
+            </div>
+
+            <!-- Luxury 2-Tier Velvet & Gold Cake -->
+            <div class="cake-tier tier-top">
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tier-label">NONO</div>
+            </div>
+            <div class="cake-tier tier-bottom">
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tier-pearls">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="tier-date">29 • 03</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <p class="cake-status" id="cake-status">اضغطي على الشمعات واحدة واحدة عشان تطفيها 🕯️</p>
+
+          <div class="cake-actions">
+            <button type="button" class="btn-gold" id="blow-all-btn">اطفي كل الشمع واتمني أمنية 💨✨</button>
+            <button type="button" class="btn-outline" id="mic-blow-btn">انفخي بالمايك 🎤</button>
+            <button type="button" class="btn-outline" id="relight-btn" hidden>ولّعي الشمع تاني 🕯️</button>
+          </div>
+
+          <!-- Revealed After Blowing Out All Candles -->
+          <div class="wish-box" id="wish-box" hidden>
+            <h3>🎉 كل سنة وإنتِ طيبة يا نونو! 🎉</h3>
+            <p>اكتبي أمنيتك للسنة الجديدة وابعثيها للسما كنجمة بتلمع... وهتوصلني أنا كمان على الواتساب 💚✨</p>
+            <form class="wish-form" id="wish-form">
+              <input type="text" id="wish-input" placeholder="اتمني أمنية حلوة للسنة الجديدة..." maxlength="160" autocomplete="off" />
+              <button type="submit" class="btn-gold">ابعتيها للسما 🌠</button>
+              <button type="button" class="btn-whatsapp" id="wish-whatsapp-btn">ابعتيها على واتساب 💚</button>
+            </form>
+            <p class="wish-sent-msg" id="wish-sent-msg" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         CHAPTER 7: NONO'S COMPLIMENT & WISH JAR
+         ======================================================= -->
+    <section id="jar" class="section jar-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-en">CHAPTER VI • INFINITE LOVE NOTES</span>
+          <h2 class="section-title">برطمان الرسايل الحلوة 💌</h2>
+          <p class="section-desc">كل ما تحبي تقرئي كلمة حلوة أو دعوة من القلب... اسحبي ورقة جديدة من البرطمان!</p>
+        </div>
+
+        <div class="jar-stage reveal">
+          <button type="button" class="magic-jar" id="magic-jar" aria-label="اسحبي رسالة من البرطمان">
+            <div class="jar-lid"></div>
+            <div class="jar-glass">
+              <div class="jar-tag">لـ نونو ✨</div>
+              <div class="jar-sparkles">
+                <span>✦</span><span>💛</span><span>✦</span><span>🌸</span><span>✦</span>
+              </div>
+              <div class="jar-papers">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </button>
+
+          <div class="jar-note-card" id="jar-note-card">
+            <span class="jar-counter" id="jar-counter">رسالة 0 من 20</span>
+            <p class="jar-note-text" id="jar-note-text">اضغطي على البرطمان أو الزرار تحت عشان تسحبي أول رسالة مخصوص ليكي ✨</p>
+            <button type="button" class="btn-gold" id="draw-note-btn">اسحبي رسالة جديدة 💌</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         FINALE FOOTER
+         ======================================================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-seal">N</div>
+        <h2 class="footer-title">Happy Birthday Nono</h2>
+        <p class="footer-en" dir="ltr">The Best Thing That Ever Happened To Me In The Whole World</p>
+        <p class="footer-date">29 MARCH • للأبد 🤍</p>
+        <div class="footer-actions">
+          <button type="button" class="btn-outline btn-sm" id="footer-celebrate-btn">احتفال ألعاب نارية 🎆</button>
+          <a href="#hero" class="btn-outline btn-sm">العودة للبداية ↑</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       FULLSCREEN CINEMA LIGHTBOX FOR ALL 45 PHOTOS
+       ========================================================= -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
+    <div class="lb-backdrop" id="lb-backdrop"></div>
+
+    <div class="lb-topbar">
+      <span class="lb-counter" id="lb-counter">1 / 45</span>
+      <div class="lb-top-actions">
+        <button type="button" class="lb-btn" id="lb-play-btn" title="تشغيل تلقائي">▶ تلقائي</button>
+        <button type="button" class="lb-btn" id="lb-fav-btn" title="إضافة للمفضلة">🤍</button>
+        <button type="button" class="lb-btn lb-close" id="lb-close-btn" aria-label="إغلاق">✕</button>
+      </div>
+    </div>
+
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="الصورة السابقة">‹</button>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="الصورة التالية">›</button>
+
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-caption-bar">
+        <span class="lb-chapter-badge" id="lb-chapter"></span>
+        <p class="lb-caption" id="lb-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
